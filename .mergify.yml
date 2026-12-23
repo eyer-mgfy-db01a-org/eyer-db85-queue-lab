@@ -1,0 +1,18 @@
+queue_rules:
+  - name: db85-bisect-queue
+    batch_size: 2
+    batch_max_wait_time: 30 s
+    queue_conditions:
+      - base=main
+      - label=db85-queue
+    merge_conditions:
+      - check-success=db85-ci
+
+pull_request_rules:
+  - name: db85 queue it
+    conditions:
+      - base=main
+      - label=db85-queue
+    actions:
+      queue:
+        name: db85-bisect-queue
